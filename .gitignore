@@ -1,0 +1,26 @@
+﻿# UiPath
+[Ll]ogs/
+[Tt]emp/
+*.local
+
+# Données générées
+data/*
+!data/.gitkeep
+
+# Rapports générés
+reports/*
+!reports/.gitkeep
+
+# Fichiers temporaires
+*.tmp
+*.bak
+*.log
+
+# Secrets et paramètres privés
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
