@@ -24,3 +24,15 @@ reports/*
 # IDE
 .vscode/
 .idea/
+
+# UiPath - fichiers locaux et temporaires
+.local/
+.cache/
+.screenshots/
+.tmh/
+~$*
+~*.xaml
+**/Exceptions_Screenshots/*
+!**/Exceptions_Screenshots/placeholder.txt
+**/Data/Output/*
+!**/Data/Output/placeholder.txt
