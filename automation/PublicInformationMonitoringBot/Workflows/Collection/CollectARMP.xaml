@@ -1,0 +1,158 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="CollectARMP" this:CollectARMP.in_MaxItems="30" this:CollectARMP.in_BaseUrl="https://armp-rdc.cd/category/publication-2/" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_dt_Publications" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="in_MaxItems" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_BaseUrl" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>CollectARMP_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>System.Numerics</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="CollectARMP" sap:VirtualizedContainerService.HintSize="727,587" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="CollectARMP" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="452,564" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="295c163a-ac2d-4d45-afcd-cbb7a683003d" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Faire" sap:VirtualizedContainerService.HintSize="450,369" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NExtractDataGeneric x:TypeArguments="sd:DataTable" ContinueOnError="False" DelayAfter="0.3" DelayBefore="0.2" DelayBetweenPages="2" DisplayName="Extract Table Data 'ATTESTATION DE REDEVANC…'" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Title'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column1' Name='DocumentUrl'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataNextLink' /&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;row exact='1'&gt;&lt;webctrl tag='div' /&gt;&lt;/row&gt;&lt;column exact='1' name='Column0' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column1' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" ExtractedData="[out_dt_Publications]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,143" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_1" InteractionMode="Simulate" LimitExtractionTo="Rows" MaximumResults="30" ScopeIdentifier="295c163a-ac2d-4d45-afcd-cbb7a683003d" Timeout="120" Version="V5">
+              <uix:NExtractDataGeneric.NextLink>
+                <uix:TargetAnchorable BrowserURL="armp-rdc.cd/category/publication-2" DesignTimeRectangle="614, 675, 38, 38" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='»' parentid='main-content-row' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='»' parentid='main-content-row' tag='A' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='»' /&gt;" Guid="734a725c-ea29-4ebe-9c69-6ffdabb3bca0" ImageBase64="" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Publications Archives - ARMP' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.PointOffset>
+                    <uix:PointOffset X="0" Y="0" />
+                  </uix:TargetAnchorable.PointOffset>
+                </uix:TargetAnchorable>
+              </uix:NExtractDataGeneric.NextLink>
+              <uix:NExtractDataGeneric.Target>
+                <uix:TargetAnchorable BrowserURL="https://armp-rdc.cd/category/publication-2/" ContentHash="YT1SswrtL06AD3Mf2qMb0Q" DesignTimeRectangle="-1116, -2855, 4800, 155" ElementType="DropDown" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aria-role='listbox' tag='DIV' /&gt;" Guid="b6fae76f-a040-4033-8888-f3abc4bd6817" Reference="XCSwf339dkiWSQggRWtr9A/c-KZaiyKfkmlrHAFvszubw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Publications Archives - ARMP' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NExtractDataGeneric.Target>
+            </uix:NExtractDataGeneric>
+            <ui:LogMessage DisplayName="Log ARMP Collecte" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;ARMP - Publications collectées : &quot; &amp; out_dt_Publications.Rows.Count.ToString]" />
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.OCREngine>
+        <ActivityFunc x:TypeArguments="sd1:Image, scg:IEnumerable(scg:KeyValuePair(sd2:Rectangle, x:String))">
+          <ActivityFunc.Argument>
+            <DelegateInArgument x:TypeArguments="sd1:Image" Name="Image" />
+          </ActivityFunc.Argument>
+        </ActivityFunc>
+      </uix:NApplicationCard.OCREngine>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-8, -8, 1382, 744" BrowserType="Chrome" ContentHash="OZuiK_56VkGuxE2W6EhgrA" IconBase64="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" InformativeScreenshot="61cfc2ea3ef7e695828c064ccce4b4bc.jpg" Reference="XCSwf339dkiWSQggRWtr9A/-wcChUx9g02qGLE1U_v2jw" Selector="&lt;html app='chrome.exe' title='Publications Archives - ARMP' /&gt;" Url="https://armp-rdc.cd/category/publication-2/" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

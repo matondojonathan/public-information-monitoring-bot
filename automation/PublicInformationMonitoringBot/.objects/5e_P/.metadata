@@ -1,0 +1,12 @@
+﻿{
+  "Name": "CollectBCC",
+  "Type": "App",
+  "Id": "5e_PMDO4XEy7bCrbIlgt_A",
+  "Reference": "XCSwf339dkiWSQggRWtr9A/5e_PMDO4XEy7bCrbIlgt_A",
+  "Created": "2026-12-11T10:00:43.8504826Z",
+  "Updated": "2026-12-11T10:00:43.8504826Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.4.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

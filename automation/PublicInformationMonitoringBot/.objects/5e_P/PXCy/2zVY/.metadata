@@ -1,0 +1,13 @@
+﻿{
+  "Name": "CollectBCC",
+  "Type": "Screen",
+  "Id": "2zVYpNiGgEyvpGApFU04bQ",
+  "Reference": "XCSwf339dkiWSQggRWtr9A/2zVYpNiGgEyvpGApFU04bQ",
+  "ParentRef": "XCSwf339dkiWSQggRWtr9A/PXCy19nmZUKl29yKE_8CbA",
+  "Created": "2026-12-11T10:00:43.9236665Z",
+  "Updated": "2026-12-11T10:00:43.9236665Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.4.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

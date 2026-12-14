@@ -1,0 +1,12 @@
+﻿{
+  "Name": "CollectARMP",
+  "Type": "App",
+  "Id": "dtpFHjR720eatOavNMw5Lw",
+  "Reference": "XCSwf339dkiWSQggRWtr9A/dtpFHjR720eatOavNMw5Lw",
+  "Created": "2026-12-11T12:46:14.5197688Z",
+  "Updated": "2026-12-11T12:46:14.5197688Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.4.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

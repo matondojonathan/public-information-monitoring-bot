@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Chrome Communiqués officiels  DGI",
+  "Type": "Screen",
+  "Id": "cq_DRS9OB0iM2RNs1yWBbg",
+  "Reference": "XCSwf339dkiWSQggRWtr9A/cq_DRS9OB0iM2RNs1yWBbg",
+  "ParentRef": "XCSwf339dkiWSQggRWtr9A/crfptbRG5E-oCT226pQTuQ",
+  "Created": "2026-12-10T10:12:16.3510564Z",
+  "Updated": "2026-12-10T10:12:16.3510564Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.4.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

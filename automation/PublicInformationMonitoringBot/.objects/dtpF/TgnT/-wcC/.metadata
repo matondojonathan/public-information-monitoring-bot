@@ -1,0 +1,13 @@
+﻿{
+  "Name": "CollectARMP",
+  "Type": "Screen",
+  "Id": "-wcChUx9g02qGLE1U_v2jw",
+  "Reference": "XCSwf339dkiWSQggRWtr9A/-wcChUx9g02qGLE1U_v2jw",
+  "ParentRef": "XCSwf339dkiWSQggRWtr9A/TgnT8O454Ue6jpWxHocL-w",
+  "Created": "2026-12-11T12:46:14.5884789Z",
+  "Updated": "2026-12-11T12:46:14.5884789Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.4.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
