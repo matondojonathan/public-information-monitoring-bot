@@ -1,0 +1,129 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="GenerateReport" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_ReportFile" Type="OutArgument(x:String)" />
+    <x:Property Name="in_ReportPath" Type="InArgument(x:String)" />
+    <x:Property Name="in_NewCount" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_DownloadCount" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_TotalCollected" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_dt_Publications" Type="InArgument(sd:DataTable)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>GenerateReport_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="GenerateReport" sap:VirtualizedContainerService.HintSize="727,386" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="&#xD;&#xA;If publications Is Nothing Then&#xD;&#xA;    Throw New ArgumentNullException(&quot;publications&quot;)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;If String.IsNullOrWhiteSpace(reportPath) Then&#xD;&#xA;    Throw New ArgumentException(&quot;Chemin du rapport invalide&quot;)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;System.IO.Directory.CreateDirectory(reportPath)&#xD;&#xA;&#xD;&#xA;reportFile = System.IO.Path.Combine(&#xD;&#xA;    reportPath,&#xD;&#xA;    &quot;Report_&quot; &amp; DateTime.Now.ToString(&quot;yyyyMMdd_HHmmss&quot;) &amp; &quot;.html&quot;)&#xD;&#xA;&#xD;&#xA;Dim html As New System.Text.StringBuilder()&#xD;&#xA;&#xD;&#xA;html.AppendLine(&quot;&lt;!DOCTYPE html&gt;&quot;)&#xD;&#xA;html.AppendLine(&quot;&lt;html lang='fr'&gt;&lt;head&gt;&quot;)&#xD;&#xA;html.AppendLine(&quot;&lt;meta charset='UTF-8'&gt;&quot;)&#xD;&#xA;html.AppendLine(&quot;&lt;title&gt;Rapport de veille publique&lt;/title&gt;&quot;)&#xD;&#xA;html.AppendLine(&quot;&lt;style&gt;&quot;)&#xD;&#xA;html.AppendLine(&quot;body{font-family:Arial;margin:30px;color:#243447}&quot;)&#xD;&#xA;html.AppendLine(&quot;h1,h2{color:#17365d}&quot;)&#xD;&#xA;html.AppendLine(&quot;table{border-collapse:collapse;width:100%}&quot;)&#xD;&#xA;html.AppendLine(&quot;th,td{border:1px solid #ddd;padding:10px;text-align:left}&quot;)&#xD;&#xA;html.AppendLine(&quot;th{background:#17365d;color:white}&quot;)&#xD;&#xA;html.AppendLine(&quot;tr:nth-child(even){background:#f4f6f8}&quot;)&#xD;&#xA;html.AppendLine(&quot;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&quot;)&#xD;&#xA;&#xD;&#xA;html.AppendLine(&quot;&lt;h1&gt;Public Information Monitoring Bot&lt;/h1&gt;&quot;)&#xD;&#xA;html.AppendLine(&quot;&lt;h2&gt;Rapport de veille informationnelle&lt;/h2&gt;&quot;)&#xD;&#xA;&#xD;&#xA;html.AppendLine(&quot;&lt;p&gt;Date : &quot; &amp;&#xD;&#xA;    DateTime.Now.ToString(&quot;dd/MM/yyyy HH:mm:ss&quot;) &amp; &quot;&lt;/p&gt;&quot;)&#xD;&#xA;&#xD;&#xA;html.AppendLine(&quot;&lt;h2&gt;Statistiques&lt;/h2&gt;&quot;)&#xD;&#xA;html.AppendLine(&quot;&lt;p&gt;Publications collectées : &quot; &amp; totalCollected.ToString() &amp; &quot;&lt;/p&gt;&quot;)&#xD;&#xA;html.AppendLine(&quot;&lt;p&gt;Publications uniques retenues : &quot; &amp; publications.Rows.Count.ToString() &amp; &quot;&lt;/p&gt;&quot;)&#xD;&#xA;html.AppendLine(&quot;&lt;p&gt;Nouvelles publications : &quot; &amp; newCount.ToString() &amp; &quot;&lt;/p&gt;&quot;)&#xD;&#xA;html.AppendLine(&quot;&lt;p&gt;Nouveaux PDF téléchargés : &quot; &amp; downloadCount.ToString() &amp; &quot;&lt;/p&gt;&quot;)&#xD;&#xA;&#xD;&#xA;html.AppendLine(&quot;&lt;h2&gt;Publications retenues&lt;/h2&gt;&quot;)&#xD;&#xA;html.AppendLine(&quot;&lt;table&gt;&quot;)&#xD;&#xA;html.AppendLine(&quot;&lt;tr&gt;&lt;th&gt;Source&lt;/th&gt;&lt;th&gt;Titre&lt;/th&gt;&lt;th&gt;Document&lt;/th&gt;&lt;/tr&gt;&quot;)&#xD;&#xA;&#xD;&#xA;For Each row As System.Data.DataRow In publications.Rows&#xD;&#xA;&#xD;&#xA;    Dim source As String = System.Net.WebUtility.HtmlEncode(&#xD;&#xA;        row(&quot;SourceId&quot;).ToString())&#xD;&#xA;&#xD;&#xA;    Dim title As String = System.Net.WebUtility.HtmlEncode(&#xD;&#xA;        row(&quot;Title&quot;).ToString())&#xD;&#xA;&#xD;&#xA;    Dim url As String = row(&quot;DocumentUrl&quot;).ToString().Trim()&#xD;&#xA;&#xD;&#xA;    Dim document As String = System.Net.WebUtility.HtmlEncode(url)&#xD;&#xA;&#xD;&#xA;    Dim uri As System.Uri = Nothing&#xD;&#xA;&#xD;&#xA;    If System.Uri.TryCreate(url, System.UriKind.Absolute, uri) AndAlso&#xD;&#xA;        (uri.Scheme = &quot;https&quot; OrElse uri.Scheme = &quot;http&quot;) Then&#xD;&#xA;&#xD;&#xA;        document = &quot;&lt;a href='&quot; &amp;&#xD;&#xA;            System.Net.WebUtility.HtmlEncode(url) &amp;&#xD;&#xA;            &quot;'&gt;Consulter&lt;/a&gt;&quot;&#xD;&#xA;    End If&#xD;&#xA;&#xD;&#xA;    html.AppendLine(&quot;&lt;tr&gt;&lt;td&gt;&quot; &amp; source &amp;&#xD;&#xA;        &quot;&lt;/td&gt;&lt;td&gt;&quot; &amp; title &amp;&#xD;&#xA;        &quot;&lt;/td&gt;&lt;td&gt;&quot; &amp; document &amp; &quot;&lt;/td&gt;&lt;/tr&gt;&quot;)&#xD;&#xA;&#xD;&#xA;Next&#xD;&#xA;&#xD;&#xA;html.AppendLine(&quot;&lt;/table&gt;&quot;)&#xD;&#xA;html.AppendLine(&quot;&lt;p&gt;Rapport généré automatiquement par UiPath.&lt;/p&gt;&quot;)&#xD;&#xA;html.AppendLine(&quot;&lt;/body&gt;&lt;/html&gt;&quot;)&#xD;&#xA;&#xD;&#xA;System.IO.File.WriteAllText(&#xD;&#xA;    reportFile,&#xD;&#xA;    html.ToString(),&#xD;&#xA;    New System.Text.UTF8Encoding(True))&#xD;&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="450,197" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="publications">
+          <VisualBasicValue x:TypeArguments="sd:DataTable" ExpressionText="in_dt_Publications" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="totalCollected">
+          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="in_TotalCollected" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="downloadCount">
+          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="in_DownloadCount" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="newCount">
+          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="in_NewCount" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="reportPath">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="in_ReportPath" />
+        </InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="reportFile">
+          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_ReportFile" />
+        </OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Rapport généré : &quot; &amp; out_ReportFile]" />
+  </Sequence>
+</Activity>
