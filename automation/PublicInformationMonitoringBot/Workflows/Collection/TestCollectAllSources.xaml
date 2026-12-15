@@ -104,8 +104,10 @@
       <AssemblyReference>WindowsBase</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="TestCollectAllSources" sap:VirtualizedContainerService.HintSize="727,945" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="TestCollectAllSources" sap:VirtualizedContainerService.HintSize="727,1299" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_TestUnique" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_TestFiltered" />
       <Variable x:TypeArguments="sd:DataTable" Name="dt_TestNormalized" />
       <Variable x:TypeArguments="sd:DataTable" Name="dt_TestPublications" />
       <Variable x:TypeArguments="sd:DataTable" Name="dt_TestSources" />
@@ -124,10 +126,23 @@
     </ui:InvokeWorkflowFile>
     <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;TOTAL CONSOLIDE : &quot; &amp; dt_TestPublications.Rows.Count.ToString]" />
     <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[If(dt_TestSources Is Nothing, &quot;TABLE NULL&quot;, &quot;Sources : &quot; &amp; dt_TestSources.Rows.Count.ToString)]" />
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="NormalizeData - Invoke Workflow File (Workflows\Processing\NormalizeData.xaml)" sap:VirtualizedContainerService.HintSize="450,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Workflows\Processing\NormalizeData.xaml">
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="NormalizeData - Invoke Workflow File (Workflows\Processing\NormalizeData.xaml)" sap:VirtualizedContainerService.HintSize="450,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Workflows\Processing\NormalizeData.xaml">
       <ui:InvokeWorkflowFile.Arguments>
         <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Publications">[dt_TestPublications]</InArgument>
         <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_Normalized">[dt_TestNormalized]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="FilterKeywords - Invoke Workflow File (Workflows\Processing\FilterKeywords.xaml)" sap:VirtualizedContainerService.HintSize="450,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Workflows\Processing\FilterKeywords.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_Filtered">[dt_TestFiltered]</OutArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Sources">[dt_TestSources]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Publications">[dt_TestNormalized]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="DetectDuplicates - Invoke Workflow File (Workflows\Processing\DetectDuplicates.xaml)" sap:VirtualizedContainerService.HintSize="450,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Workflows\Processing\DetectDuplicates.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_Unique">[dt_TestUnique]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Filtered">[dt_TestFiltered]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
   </Sequence>
