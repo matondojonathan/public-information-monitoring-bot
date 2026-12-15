@@ -55,5 +55,18 @@
   "UiPath.UIAutomationNext.Activities.Logging.TargetSearchLogLevel": "Off",
   "UiPath.UIAutomationNext.Activities.Logging.TargetSearchPerformanceLogLevel": "Off",
   "UiPath.UIAutomationNext.Activities.Logging.AuditLogLevel": "Trace",
-  "UiPath.UIAutomationNext.Activities.Logging.EnableActivityTracing": "False"
+  "UiPath.UIAutomationNext.Activities.Logging.EnableActivityTracing": "False",
+  "UiPath.UIAutomationNext.Activities.Generic.SearchErrorDetails": "TargetDefinitionAndClosestMatches",
+  "UiPath.UIAutomationNext.Activities.Generic.IntegrateWithStatusWindow": "True",
+  "UiPath.UIAutomationNext.Activities.UITask.UITaskModelName": "gemini-2.5-flash",
+  "UiPath.UIAutomationNext.Activities.SemanticActivities.ExtractUIDataModelName": "gemini-2.5-flash",
+  "UiPath.UIAutomationNext.Activities.SemanticActivities.SetValueModelName": "gpt-4.1-2025-04-14",
+  "UiPath.UIAutomationNext.Activities.SemanticActivities.ExtractFormDataModelName": "gpt-4.1-2025-04-14",
+  "UiPath.UIAutomationNext.Activities.SemanticActivities.FillFormModelName": "gpt-4.1-2025-04-14",
+  "UiPath.UIAutomationNext.Activities.SemanticActivities.ClosePopupModelName": "gemini-2.5-flash",
+  "UiPath.UIAutomationNext.Activities.SemanticSelector.SemanticSelectorLegacyModelName": "gemini-2.5-flash",
+  "UiPath.UIAutomationNext.Activities.SemanticSelector.SemanticSelectorDomModelName": "path-mini",
+  "UiPath.UIAutomationNext.Activities.SemanticSelector.SemanticSelectorImageModelName": "path-mini",
+  "UiPath.UIAutomationNext.Activities.HealingAgent.HealingAgentModel": "gemini-2.5-flash",
+  "UiPath.UIAutomationNext.Activities.FallbackSelectors.CollectFallbackSelectorsInJobs": "False"
 }

@@ -20,5 +20,11 @@
   "UiPath.UIAutomationNext.Activities.SearchStepsJava.Image": "False",
   "UiPath.UIAutomationNext.Activities.VerifyExecution.VerifyTypedText": "True",
   "UiPath.UIAutomationNext.Activities.ApplicationCard.WindowAttachMode": "ByInstance",
-  "UiPath.UIAutomationNext.Activities.ApplicationCard.ResizeWindow": "None"
+  "UiPath.UIAutomationNext.Activities.ApplicationCard.ResizeWindow": "None",
+  "UiPath.UIAutomationNext.Activities.Generic.UseClassicExperience": "False",
+  "UiPath.UIAutomationNext.Activities.SearchStepsWnd.SemanticSelector": "False",
+  "UiPath.UIAutomationNext.Activities.SearchStepsWeb.SemanticSelector": "False",
+  "UiPath.UIAutomationNext.Activities.SearchStepsSAP.SemanticSelector": "False",
+  "UiPath.UIAutomationNext.Activities.SearchStepsJava.SemanticSelector": "False",
+  "UiPath.UIAutomationNext.Activities.HealingAgent.SaveDesignTimeAncestry": "True"
 }
