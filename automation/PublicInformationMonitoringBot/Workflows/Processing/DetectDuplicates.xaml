@@ -1,6 +1,6 @@
 <Activity mc:Ignorable="sap sap2010" x:Class="DetectDuplicates" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
-    <x:Property Name="out_dt_Unique" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="out_dt_Unique" Type="OutArgument(sd:DataTable)" />
     <x:Property Name="in_dt_Filtered" Type="InArgument(sd:DataTable)" />
   </x:Members>
   <VisualBasic.Settings>
@@ -109,6 +109,6 @@
         <InArgument x:TypeArguments="sd:DataTable">[If(in_dt_Filtered.Rows.Count = 0, in_dt_Filtered.Clone(), in_dt_Filtered.AsEnumerable().GroupBy(Function(r) r("DocumentUrl").ToString.Trim()).Select(Function(g) g.First()).CopyToDataTable())]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Publications uniques : &quot; &amp; out_dt_Unique.Rows.Count.ToString &amp;&#xD;&#xA;&quot; | Doublons supprimés : &quot; &amp;&#xD;&#xA;(in_dt_Filtered.Rows.Count - out_dt_Unique.Rows.Count).ToString]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Publications uniques : &quot; &amp; out_dt_Unique.Rows.Count.ToString &amp;&#xA;&quot; | Doublons supprimés : &quot; &amp;&#xA;(in_dt_Filtered.Rows.Count - out_dt_Unique.Rows.Count).ToString]" />
   </Sequence>
 </Activity>

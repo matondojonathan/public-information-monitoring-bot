@@ -104,8 +104,13 @@
       <AssemblyReference>WindowsBase</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="TestCollectAllSources" sap:VirtualizedContainerService.HintSize="727,1299" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="TestCollectAllSources" sap:VirtualizedContainerService.HintSize="727,1476" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
+      <Variable x:TypeArguments="x:Int32" Name="downloadCount">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:Int32" />
+        </Variable.Default>
+      </Variable>
       <Variable x:TypeArguments="sd:DataTable" Name="dt_TestUnique" />
       <Variable x:TypeArguments="sd:DataTable" Name="dt_TestFiltered" />
       <Variable x:TypeArguments="sd:DataTable" Name="dt_TestNormalized" />
@@ -139,10 +144,17 @@
         <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Publications">[dt_TestNormalized]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="DetectDuplicates - Invoke Workflow File (Workflows\Processing\DetectDuplicates.xaml)" sap:VirtualizedContainerService.HintSize="450,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Workflows\Processing\DetectDuplicates.xaml">
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="DetectDuplicates - Invoke Workflow File (Workflows\Processing\DetectDuplicates.xaml)" sap:VirtualizedContainerService.HintSize="450,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Workflows\Processing\DetectDuplicates.xaml">
       <ui:InvokeWorkflowFile.Arguments>
-        <InArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_Unique">[dt_TestUnique]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_Unique">[dt_TestUnique]</OutArgument>
         <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Filtered">[dt_TestFiltered]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="DownloadPDF - Invoke Workflow File (Workflows\Storage\DownloadPDF.xaml)" sap:VirtualizedContainerService.HintSize="450,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="Workflows\Storage\DownloadPDF.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="x:Int32" x:Key="out_DownloadCount">[downloadCount]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_ArchivePath">Data\PDF_Archives</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Publications">[dt_TestUnique]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
   </Sequence>
