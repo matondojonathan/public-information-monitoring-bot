@@ -1,5 +1,6 @@
 <Activity mc:Ignorable="sap sap2010" x:Class="Process" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
+    <x:Property Name="io_dt_AllPublications" Type="InOutArgument(sd:DataTable)" />
     <x:Property sap2010:Annotation.AnnotationText="Transaction item to be processed." Name="in_TransactionItem" Type="InArgument(sd:DataRow)" />
     <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
   </x:Members>
@@ -105,7 +106,7 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="727,1103" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="727,1475" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="dt_SourcePublications" />
       <Variable x:TypeArguments="sd:DataTable" Name="dt_CurrentSource" />
@@ -133,6 +134,20 @@
         <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AllPublications">[dt_SourcePublications]</OutArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Publications collectées : &quot; &amp; dt_SourcePublications.Rows.Count.ToString]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Publications collectées : &quot; &amp; dt_SourcePublications.Rows.Count.ToString]" />
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="If sourcePublications Is Nothing Then&#xD;&#xA;    Throw New ArgumentNullException(&quot;sourcePublications&quot;)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;If String.IsNullOrWhiteSpace(sourceId) Then&#xD;&#xA;    Throw New ArgumentException(&quot;SourceId invalide&quot;)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim consolidated As System.Data.DataTable&#xD;&#xA;&#xD;&#xA;If allPublications Is Nothing Then&#xD;&#xA;    consolidated = sourcePublications.Clone()&#xD;&#xA;Else&#xD;&#xA;    consolidated = allPublications.Copy()&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;For i As Integer = consolidated.Rows.Count - 1 To 0 Step -1&#xD;&#xA;&#xD;&#xA;    If String.Equals(&#xD;&#xA;        consolidated.Rows(i)(&quot;SourceId&quot;).ToString().Trim(),&#xD;&#xA;        sourceId.Trim(),&#xD;&#xA;        StringComparison.OrdinalIgnoreCase) Then&#xD;&#xA;&#xD;&#xA;        consolidated.Rows.RemoveAt(i)&#xD;&#xA;&#xD;&#xA;    End If&#xD;&#xA;&#xD;&#xA;Next&#xD;&#xA;&#xD;&#xA;For Each publication As System.Data.DataRow In sourcePublications.Rows&#xD;&#xA;&#xD;&#xA;    consolidated.ImportRow(publication)&#xD;&#xA;&#xD;&#xA;Next&#xD;&#xA;&#xD;&#xA;allPublications = consolidated" DisplayName="Consolidate Source Publications" sap:VirtualizedContainerService.HintSize="450,197" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="sourcePublications">
+          <VisualBasicValue x:TypeArguments="sd:DataTable" ExpressionText="dt_SourcePublications" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="sourceId">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="in_TransactionItem(&quot;SourceId&quot;).ToString.Trim" />
+        </InArgument>
+        <InOutArgument x:TypeArguments="sd:DataTable" x:Key="allPublications">
+          <VisualBasicReference x:TypeArguments="sd:DataTable" ExpressionText="io_dt_AllPublications" />
+        </InOutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Total publications consolidées : &quot; &amp; io_dt_AllPublications.Rows.Count.ToString]" />
   </Sequence>
 </Activity>
