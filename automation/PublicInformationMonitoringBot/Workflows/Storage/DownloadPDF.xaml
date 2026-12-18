@@ -1,0 +1,128 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="DownloadPDF" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_DownloadCount" Type="OutArgument(x:Int32)" />
+    <x:Property Name="in_ArchivePath" Type="InArgument(x:String)" />
+    <x:Property Name="in_dt_Publications" Type="InArgument(sd:DataTable)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>DownloadPDF_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="DownloadPDF" sap:VirtualizedContainerService.HintSize="727,684" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[out_DownloadCount]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder" sap:VirtualizedContainerService.HintSize="450,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[in_ArchivePath]" />
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="&#xD;&#xA;downloadCount = 0&#xD;&#xA;&#xD;&#xA;If publications Is Nothing Then&#xD;&#xA;    Throw New ArgumentNullException(&quot;publications&quot;)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;System.IO.Directory.CreateDirectory(archivePath)&#xD;&#xA;&#xD;&#xA;Using client As New System.Net.Http.HttpClient()&#xD;&#xA;&#xD;&#xA;    client.Timeout = TimeSpan.FromSeconds(45)&#xD;&#xA;    client.DefaultRequestHeaders.UserAgent.ParseAdd(&quot;PublicInformationMonitoringBot/1.0&quot;)&#xD;&#xA;&#xD;&#xA;    For Each row As System.Data.DataRow In publications.Rows&#xD;&#xA;&#xD;&#xA;        Dim documentUrl As String = row(&quot;DocumentUrl&quot;).ToString().Trim()&#xD;&#xA;        Dim sourceId As String = row(&quot;SourceId&quot;).ToString().Trim()&#xD;&#xA;&#xD;&#xA;        Try&#xD;&#xA;            Dim pageUri As System.Uri = Nothing&#xD;&#xA;&#xD;&#xA;            If Not System.Uri.TryCreate(documentUrl, System.UriKind.Absolute, pageUri) Then&#xD;&#xA;                Continue For&#xD;&#xA;            End If&#xD;&#xA;&#xD;&#xA;            If pageUri.Scheme &lt;&gt; &quot;https&quot; AndAlso pageUri.Scheme &lt;&gt; &quot;http&quot; Then&#xD;&#xA;                Continue For&#xD;&#xA;            End If&#xD;&#xA;&#xD;&#xA;            Dim candidates As New System.Collections.Generic.List(Of String)&#xD;&#xA;&#xD;&#xA;            Using response = client.GetAsync(pageUri).GetAwaiter().GetResult()&#xD;&#xA;&#xD;&#xA;                response.EnsureSuccessStatusCode()&#xD;&#xA;&#xD;&#xA;                Dim content As Byte() = response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult()&#xD;&#xA;&#xD;&#xA;                If content.Length &gt;= 5 AndAlso System.Text.Encoding.ASCII.GetString(content, 0, 5) = &quot;%PDF-&quot; Then&#xD;&#xA;&#xD;&#xA;                    candidates.Add(response.RequestMessage.RequestUri.AbsoluteUri)&#xD;&#xA;&#xD;&#xA;                Else&#xD;&#xA;&#xD;&#xA;                    Dim html As String = System.Text.Encoding.UTF8.GetString(content)&#xD;&#xA;&#xD;&#xA;                    Dim pattern As String = &quot;(?i)(?:href|src|data|data-src)\s*=\s*[&quot;&quot;']([^&quot;&quot;']+\.pdf(?:\?[^&quot;&quot;']*)?)[&quot;&quot;']&quot;&#xD;&#xA;&#xD;&#xA;                    For Each match As System.Text.RegularExpressions.Match In System.Text.RegularExpressions.Regex.Matches(html, pattern)&#xD;&#xA;&#xD;&#xA;                        Dim link As String = System.Net.WebUtility.HtmlDecode(match.Groups(1).Value)&#xD;&#xA;&#xD;&#xA;                        Dim pdfUri As System.Uri = Nothing&#xD;&#xA;&#xD;&#xA;                        If System.Uri.TryCreate(response.RequestMessage.RequestUri, link, pdfUri) Then&#xD;&#xA;&#xD;&#xA;                            If pdfUri.Scheme = &quot;https&quot; OrElse pdfUri.Scheme = &quot;http&quot; Then&#xD;&#xA;                                If Not candidates.Contains(pdfUri.AbsoluteUri) Then&#xD;&#xA;                                    candidates.Add(pdfUri.AbsoluteUri)&#xD;&#xA;                                End If&#xD;&#xA;                            End If&#xD;&#xA;&#xD;&#xA;                        End If&#xD;&#xA;&#xD;&#xA;                    Next&#xD;&#xA;&#xD;&#xA;                End If&#xD;&#xA;&#xD;&#xA;            End Using&#xD;&#xA;&#xD;&#xA;            Dim safeSource As String = System.Text.RegularExpressions.Regex.Replace(sourceId, &quot;[^A-Za-z0-9_-]&quot;, &quot;_&quot;)&#xD;&#xA;&#xD;&#xA;            If String.IsNullOrWhiteSpace(safeSource) Then&#xD;&#xA;                safeSource = &quot;UNKNOWN&quot;&#xD;&#xA;            End If&#xD;&#xA;&#xD;&#xA;            Dim sourceFolder As String = System.IO.Path.Combine(archivePath, safeSource)&#xD;&#xA;&#xD;&#xA;            System.IO.Directory.CreateDirectory(sourceFolder)&#xD;&#xA;&#xD;&#xA;            For Each pdfUrl As String In candidates&#xD;&#xA;&#xD;&#xA;                Try&#xD;&#xA;&#xD;&#xA;                    Dim hash As String&#xD;&#xA;&#xD;&#xA;                    Using sha = System.Security.Cryptography.SHA256.Create()&#xD;&#xA;                        hash = BitConverter.ToString(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(pdfUrl))).Replace(&quot;-&quot;, &quot;&quot;)&#xD;&#xA;                    End Using&#xD;&#xA;&#xD;&#xA;                    Dim filePath As String = System.IO.Path.Combine(sourceFolder, safeSource &amp; &quot;_&quot; &amp; hash &amp; &quot;.pdf&quot;)&#xD;&#xA;&#xD;&#xA;                    If System.IO.File.Exists(filePath) Then&#xD;&#xA;                        Continue For&#xD;&#xA;                    End If&#xD;&#xA;&#xD;&#xA;                    Dim pdfBytes As Byte() = client.GetByteArrayAsync(pdfUrl).GetAwaiter().GetResult()&#xD;&#xA;&#xD;&#xA;                    If pdfBytes.Length &gt;= 5 AndAlso System.Text.Encoding.ASCII.GetString(pdfBytes, 0, 5) = &quot;%PDF-&quot; Then&#xD;&#xA;&#xD;&#xA;                        System.IO.File.WriteAllBytes(filePath, pdfBytes)&#xD;&#xA;&#xD;&#xA;                        downloadCount += 1&#xD;&#xA;&#xD;&#xA;                        Console.WriteLine(&quot;PDF archive : &quot; &amp; filePath)&#xD;&#xA;&#xD;&#xA;                    End If&#xD;&#xA;&#xD;&#xA;                Catch ex As Exception&#xD;&#xA;&#xD;&#xA;                    Console.WriteLine(&quot;Erreur PDF : &quot; &amp; pdfUrl &amp; &quot; | &quot; &amp; ex.Message)&#xD;&#xA;&#xD;&#xA;                End Try&#xD;&#xA;&#xD;&#xA;            Next&#xD;&#xA;&#xD;&#xA;            If candidates.Count = 0 Then&#xD;&#xA;                Console.WriteLine(&quot;Aucun lien PDF detecte : &quot; &amp; documentUrl)&#xD;&#xA;            End If&#xD;&#xA;&#xD;&#xA;        Catch ex As Exception&#xD;&#xA;&#xD;&#xA;            Console.WriteLine(&quot;Erreur publication : &quot; &amp; documentUrl &amp; &quot; | &quot; &amp; ex.Message)&#xD;&#xA;&#xD;&#xA;        End Try&#xD;&#xA;&#xD;&#xA;    Next&#xD;&#xA;&#xD;&#xA;End Using&#xD;&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="450,197" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="publications">
+          <VisualBasicValue x:TypeArguments="sd:DataTable" ExpressionText="in_dt_Publications" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="archivePath">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="in_ArchivePath" />
+        </InArgument>
+        <OutArgument x:TypeArguments="x:Int32" x:Key="downloadCount">
+          <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="out_DownloadCount" />
+        </OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;PDF téléchargés : &quot; &amp; out_DownloadCount.ToString]" />
+  </Sequence>
+</Activity>

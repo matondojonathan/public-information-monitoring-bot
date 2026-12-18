@@ -1,0 +1,6 @@
+{
+  "Name": "PublicInformationMonitoringBot",
+  "ProjectType": "Process",
+  "Description": "Automated monitoring, collection, processing and reporting of public institutional information in the Democratic Republic of Congo.",
+  "MainFile": "Main.xaml"
+}

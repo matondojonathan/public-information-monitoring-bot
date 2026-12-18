@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="2XtlAba9b0CD7ZfLPQ8Npg" Reference="XCSwf339dkiWSQggRWtr9A/tSiRISEEakeH15qufjhRZg" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:p="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="https://www.bcc.cd/actualites/communiques?page=2" ContentHash="YI3nTjEnoki0qRKPmoianA" DesignTimeRectangle="116, 624, 1136, 1795" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='mt-6' parentid='contenu' tag='DIV' /&gt;" Guid="163a5042-887f-4945-9fd7-54f2b4e5ed14" Reference="XCSwf339dkiWSQggRWtr9A/tSiRISEEakeH15qufjhRZg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Tous les communiqués | Banque Centrale du Congo' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="4e59dba16e552483397f3ea489ca1503.jpg" xmlns="">0_4H3bubTEkWuBO2lkmzOKg</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">ExtractDataGeneric</x:String>
+    <p:InArgument x:TypeArguments="x:String" x:Key="ExtractDataSettings" xml:space="preserve">&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;
+	&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Title'&gt;
+		&lt;IsValidName&gt;true&lt;/IsValidName&gt;
+		&lt;ValidationErrorMessage /&gt;
+		&lt;IsExtra&gt;false&lt;/IsExtra&gt;
+		&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;
+		&lt;Format xsi:type='TextColumnFormat' /&gt;
+	&lt;/Column&gt;
+	&lt;Column xsi:type='DataColumn' ReferenceName='Column1' Name='DocumentUrl'&gt;
+		&lt;IsValidName&gt;true&lt;/IsValidName&gt;
+		&lt;ValidationErrorMessage /&gt;
+		&lt;IsExtra&gt;false&lt;/IsExtra&gt;
+		&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;
+		&lt;Format xsi:type='TextColumnFormat' /&gt;
+	&lt;/Column&gt;
+	&lt;Column xsi:type='DataNextLink' /&gt;
+&lt;/Table&gt;</p:InArgument>
+    <TargetAnchorable x:Key="NextLinkTarget" BrowserURL="bcc.cd/actualites/communiques" DesignTimeRectangle="731, 505, 84, 40" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='suivant' parentid='contenu' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='suivant' parentid='contenu' tag='A' type='' class='inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm xl:text-base font-semibold transition bg-[#005CA9] text-white hover:bg-[#004a8a]' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='suivant' /&gt;" Guid="9b1ca668-f800-4220-85e9-77186cffdf25" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Tous les communiqués | Banque Centrale du Congo' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.PointOffset>
+        <PointOffset X="0" Y="0" />
+      </TargetAnchorable.PointOffset>
+    </TargetAnchorable>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

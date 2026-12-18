@@ -1,0 +1,153 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Process" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="io_dt_AllPublications" Type="InOutArgument(sd:DataTable)" />
+    <x:Property sap2010:Annotation.AnnotationText="Transaction item to be processed." Name="in_TransactionItem" Type="InArgument(sd:DataRow)" />
+    <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>818.4,454.4</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>ProcessTransaction_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="50">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Windows.Forms</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="80">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="727,1475" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_SourcePublications" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_CurrentSource" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <If DisplayName="Validate Source ID" Condition="[in_TransactionItem Is Nothing OrElse Not (New String() {&quot;DGI&quot;,&quot;BCC&quot;,&quot;ARMP&quot;}).Contains(in_TransactionItem(&quot;SourceId&quot;).ToString.Trim.ToUpperInvariant())]"><If.Then><Throw DisplayName="Throw Business Rule Exception" Exception="[New UiPath.Core.BusinessRuleException(&quot;Identifiant de source invalide&quot;)]" /></If.Then></If><If DisplayName="Validate Source URL" Condition="[Not System.Uri.IsWellFormedUriString(in_TransactionItem(&quot;BaseUrl&quot;).ToString.Trim, System.UriKind.Absolute) OrElse Not (in_TransactionItem(&quot;BaseUrl&quot;).ToString.Trim.StartsWith(&quot;https://&quot;, StringComparison.OrdinalIgnoreCase) OrElse in_TransactionItem(&quot;BaseUrl&quot;).ToString.Trim.StartsWith(&quot;http://&quot;, StringComparison.OrdinalIgnoreCase))]"><If.Then><Throw DisplayName="Throw Business Rule Exception" Exception="[New UiPath.Core.BusinessRuleException(&quot;URL de source invalide&quot;)]" /></If.Then></If><If DisplayName="Validate Maximum Items" Condition="[Not System.Text.RegularExpressions.Regex.IsMatch(in_TransactionItem(&quot;MaxItems&quot;).ToString.Trim, &quot;^[0-9]+$&quot;) OrElse Not IsNumeric(in_TransactionItem(&quot;MaxItems&quot;)) OrElse Val(in_TransactionItem(&quot;MaxItems&quot;).ToString) &lt;= 0 OrElse Val(in_TransactionItem(&quot;MaxItems&quot;).ToString) &gt; Integer.MaxValue]"><If.Then><Throw DisplayName="Throw Business Rule Exception" Exception="[New UiPath.Core.BusinessRuleException(&quot;MaxItems doit etre un entier positif&quot;)]" /></If.Then></If><ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Processing source: &quot; &amp; in_TransactionItem(&quot;SourceId&quot;).ToString &amp; &quot; | &quot; &amp; in_TransactionItem(&quot;BaseUrl&quot;).ToString]" />
+    <ui:Comment DisplayName="Comment (placeholder)" sap:VirtualizedContainerService.HintSize="450,89" sap2010:WorkflowViewState.IdRef="Comment_1" Text="//  Invoke steps of the process" />
+    <Assign sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[dt_CurrentSource]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[in_TransactionItem.Table.Clone()]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[in_TransactionItem.ItemArray]" DataTable="[dt_CurrentSource]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="450,221" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="CollectAllSources - Invoke Workflow File (Workflows\Collection\CollectAllSources.xaml)" sap:VirtualizedContainerService.HintSize="450,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Workflows\Collection\CollectAllSources.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Sources">[dt_CurrentSource]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AllPublications">[dt_SourcePublications]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Publications collectées : &quot; &amp; dt_SourcePublications.Rows.Count.ToString]" />
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="If sourcePublications Is Nothing Then&#xD;&#xA;    Throw New ArgumentNullException(&quot;sourcePublications&quot;)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;If String.IsNullOrWhiteSpace(sourceId) Then&#xD;&#xA;    Throw New ArgumentException(&quot;SourceId invalide&quot;)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim consolidated As System.Data.DataTable&#xD;&#xA;&#xD;&#xA;If allPublications Is Nothing Then&#xD;&#xA;    consolidated = sourcePublications.Clone()&#xD;&#xA;Else&#xD;&#xA;    consolidated = allPublications.Copy()&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;For i As Integer = consolidated.Rows.Count - 1 To 0 Step -1&#xD;&#xA;&#xD;&#xA;    If String.Equals(&#xD;&#xA;        consolidated.Rows(i)(&quot;SourceId&quot;).ToString().Trim(),&#xD;&#xA;        sourceId.Trim(),&#xD;&#xA;        StringComparison.OrdinalIgnoreCase) Then&#xD;&#xA;&#xD;&#xA;        consolidated.Rows.RemoveAt(i)&#xD;&#xA;&#xD;&#xA;    End If&#xD;&#xA;&#xD;&#xA;Next&#xD;&#xA;&#xD;&#xA;For Each publication As System.Data.DataRow In sourcePublications.Rows&#xD;&#xA;&#xD;&#xA;    consolidated.ImportRow(publication)&#xD;&#xA;&#xD;&#xA;Next&#xD;&#xA;&#xD;&#xA;allPublications = consolidated" DisplayName="Consolidate Source Publications" sap:VirtualizedContainerService.HintSize="450,197" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="sourcePublications">
+          <VisualBasicValue x:TypeArguments="sd:DataTable" ExpressionText="dt_SourcePublications" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="sourceId">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="in_TransactionItem(&quot;SourceId&quot;).ToString.Trim" />
+        </InArgument>
+        <InOutArgument x:TypeArguments="sd:DataTable" x:Key="allPublications">
+          <VisualBasicReference x:TypeArguments="sd:DataTable" ExpressionText="io_dt_AllPublications" />
+        </InOutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Total publications consolidées : &quot; &amp; io_dt_AllPublications.Rows.Count.ToString]" />
+  </Sequence>
+</Activity>

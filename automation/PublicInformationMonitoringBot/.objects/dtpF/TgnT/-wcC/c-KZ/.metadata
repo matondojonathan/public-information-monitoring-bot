@@ -1,0 +1,14 @@
+﻿{
+  "Name": "ATTESTATION DE REDEVANC…",
+  "Type": "Element",
+  "TaxonomyType": "Dropdown",
+  "Id": "c-KZaiyKfkmlrHAFvszubw",
+  "Reference": "XCSwf339dkiWSQggRWtr9A/c-KZaiyKfkmlrHAFvszubw",
+  "ParentRef": "XCSwf339dkiWSQggRWtr9A/-wcChUx9g02qGLE1U_v2jw",
+  "Created": "2026-12-11T12:50:59.6039664Z",
+  "Updated": "2026-12-11T12:50:59.6039664Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.4.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

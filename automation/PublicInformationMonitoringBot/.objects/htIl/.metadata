@@ -1,0 +1,12 @@
+﻿{
+  "Name": "Chrome Communiqués officiels  DGI",
+  "Type": "App",
+  "Id": "htIlskdcCUGirq1syuFzHw",
+  "Reference": "XCSwf339dkiWSQggRWtr9A/htIlskdcCUGirq1syuFzHw",
+  "Created": "2026-12-10T10:12:15.9973433Z",
+  "Updated": "2026-12-10T10:12:15.9973433Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.4.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

@@ -1,0 +1,132 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="CollectBCC" this:CollectBCC.in_BaseUrl="https://www.bcc.cd/actualites/communiques" this:CollectBCC.in_MaxItems="30" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_BaseUrl" Type="InArgument(x:String)" />
+    <x:Property Name="in_MaxItems" Type="InArgument(x:Int32)" />
+    <x:Property Name="out_dt_Publications" Type="OutArgument(sd:DataTable)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>CollectBCC_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>System.Numerics</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Net.Http</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Threading.Thread</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="CollectBCC" sap:VirtualizedContainerService.HintSize="727,587" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim sourceId As String = &quot;BCC&quot;&#xA;If String.IsNullOrWhiteSpace(baseUrl) OrElse maxItems &lt;= 0 Then Throw New ArgumentException(&quot;Configuration invalide&quot;)&#xA;Dim rootUri As New System.Uri(baseUrl.Trim())&#xA;Dim result As New System.Data.DataTable()&#xA;result.Columns.Add(&quot;Title&quot;, GetType(String))&#xA;result.Columns.Add(&quot;DocumentUrl&quot;, GetType(String))&#xA;Dim seen As New System.Collections.Generic.HashSet(Of String)(StringComparer.Ordinal)&#xA;Dim pattern As String = &quot;(?is)&lt;a\b[^&gt;]*\bhref\s*=\s*[&quot;&quot;']([^&quot;&quot;']+)[&quot;&quot;'][^&gt;]*&gt;(.*?)&lt;/a\s*&gt;&quot;&#xA;Using client As New System.Net.Http.HttpClient()&#xA;    client.Timeout = TimeSpan.FromSeconds(45)&#xA;    client.DefaultRequestHeaders.UserAgent.ParseAdd(&quot;Mozilla/5.0&quot;)&#xA;    For page As Integer = 1 To 10&#xA;        If result.Rows.Count &gt;= maxItems Then Exit For&#xA;        Dim pageUrl As String = baseUrl.Trim()&#xA;        If page &gt; 1 Then&#xA;            If sourceId = &quot;BCC&quot; Then&#xA;                pageUrl &amp;= If(pageUrl.Contains(&quot;?&quot;), &quot;&amp;&quot;, &quot;?&quot;) &amp; &quot;page=&quot; &amp; page.ToString()&#xA;            Else&#xA;                pageUrl = pageUrl.TrimEnd(&quot;/&quot;c) &amp; &quot;/page/&quot; &amp; page.ToString() &amp; &quot;/&quot;&#xA;            End If&#xA;        End If&#xA;        Dim html As String = client.GetStringAsync(pageUrl).GetAwaiter().GetResult()&#xA;        Dim before As Integer = result.Rows.Count&#xA;        For Each item As System.Text.RegularExpressions.Match In System.Text.RegularExpressions.Regex.Matches(html, pattern)&#xA;            Dim link As String = System.Net.WebUtility.HtmlDecode(item.Groups(1).Value)&#xA;            Dim body As String = item.Groups(2).Value&#xA;            Dim uri As System.Uri = Nothing&#xA;            If Not System.Uri.TryCreate(New System.Uri(pageUrl), link, uri) Then Continue For&#xA;            If uri.Scheme &lt;&gt; &quot;https&quot; AndAlso uri.Scheme &lt;&gt; &quot;http&quot; Then Continue For&#xA;            If Not String.Equals(uri.Host, rootUri.Host, StringComparison.OrdinalIgnoreCase) Then Continue For&#xA;            Dim title As String = &quot;&quot;&#xA;            If sourceId = &quot;BCC&quot; Then&#xA;                If Not System.Text.RegularExpressions.Regex.IsMatch(uri.AbsolutePath, &quot;^/actualites/communiques/[^/]+/?$&quot;) Then Continue For&#xA;                Dim heading = System.Text.RegularExpressions.Regex.Match(body, &quot;(?is)&lt;h3\b[^&gt;]*&gt;(.*?)&lt;/h3&gt;&quot;)&#xA;                If Not heading.Success Then Continue For&#xA;                title = heading.Groups(1).Value&#xA;            Else&#xA;                If Not System.Text.RegularExpressions.Regex.IsMatch(uri.AbsolutePath, &quot;^/[^/]+/$&quot;) Then Continue For&#xA;                If Not System.Text.RegularExpressions.Regex.IsMatch(uri.AbsolutePath, &quot;attestation|decision|avis|attribution|marche|rapport|communique|proces|appel|redevance&quot;, System.Text.RegularExpressions.RegexOptions.IgnoreCase) Then Continue For&#xA;                title = body&#xA;            End If&#xA;            title = System.Text.RegularExpressions.Regex.Replace(title, &quot;(?is)&lt;[^&gt;]+&gt;&quot;, &quot; &quot;)&#xA;            title = System.Net.WebUtility.HtmlDecode(title)&#xA;            title = System.Text.RegularExpressions.Regex.Replace(title, &quot;\s+&quot;, &quot; &quot;).Trim()&#xA;            If title.Length &lt; 10 Then Continue For&#xA;            If Not seen.Add(uri.AbsoluteUri) Then Continue For&#xA;            result.Rows.Add(title, uri.AbsoluteUri)&#xA;            If result.Rows.Count &gt;= maxItems Then Exit For&#xA;        Next&#xA;        Console.WriteLine(sourceId &amp; &quot; - Page &quot; &amp; page.ToString() &amp; &quot; - Total &quot; &amp; result.Rows.Count.ToString())&#xA;        If result.Rows.Count = before Then Exit For&#xA;        If result.Rows.Count &lt; maxItems Then System.Threading.Thread.Sleep(1500)&#xA;    Next&#xA;End Using&#xA;If result.Rows.Count = 0 Then Throw New InvalidOperationException(&quot;Aucune publication : &quot; &amp; sourceId)&#xA;publications = result" DisplayName="Collect BCC via HTTP" sap:VirtualizedContainerService.HintSize="450,197" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="baseUrl">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="in_BaseUrl" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="maxItems">
+          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="in_MaxItems" />
+        </InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="publications">
+          <VisualBasicReference x:TypeArguments="sd:DataTable" ExpressionText="out_dt_Publications" />
+        </OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <ui:LogMessage DisplayName="Log BCC Collection" Level="Info" Message="[&quot;BCC - Publications collectees : &quot; &amp; out_dt_Publications.Rows.Count.ToString]" />
+  </Sequence>
+</Activity>

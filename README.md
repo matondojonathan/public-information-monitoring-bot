@@ -1,24 +1,11 @@
-﻿# Public Information Monitoring Bot
+# Public Information Monitoring Bot
 
-Projet RPA développé avec UiPath dans le cadre du parcours Citizen Developer.
+Projet RPA de veille institutionnelle en RDC, réalisé par Jonathan Matondo dans le cadre du parcours Citizen Developer.
 
-## Objectif
+Le robot collecte les publications de la DGI, de la BCC et de l’ARMP, normalise les données, filtre par mots-clés, élimine les doublons, archive les PDF, maintient un historique CSV et produit un rapport HTML transmis par Gmail. Une intégration Google Drive complète le pipeline.
 
-Automatiser la collecte, le traitement, l'archivage et la diffusion d'informations publiques provenant de sites institutionnels en RDC.
+## Installation
+Cloner le dépôt, ouvrir `automation/PublicInformationMonitoringBot/project.json` dans UiPath Studio, restaurer les dépendances et vérifier `Data/Config.xlsx`. Configurer les connexions Gmail et Drive autorisées pour le compte d’exécution. Voir `docs/DEPLOYMENT_GUIDE.md`.
 
-## Sources envisagées
-
-- DGI
-- BCC
-- ARPTC
-- ARMP
-- Banque mondiale
-
-## Technologies
-
-- UiPath Studio
-- Chrome / Edge
-- Excel / CSV
-- Gmail
-- Google Drive
-- GitHub
+## Documentation
+Consulter le dossier `docs` pour le processus, les tests, les risques et le déploiement. Les fichiers générés et les identifiants ne doivent pas être publiés dans Git.
